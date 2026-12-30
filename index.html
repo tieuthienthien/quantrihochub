@@ -2,7 +2,11 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1b4c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ôn Quản Trị">
 <title>Đêm Sao Ôn Quản Trị ✨</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -61,6 +65,14 @@ summary{cursor:pointer;font-weight:700}
 .map .cur{outline:3px solid var(--blue)}
 .score{font-size:3.4rem;font-weight:800;text-align:center}
 .center{text-align:center}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card);padding:6px;border-radius:99px;margin-bottom:14px;box-shadow:0 8px 24px rgba(5,14,50,.35)}
+.tabs button{padding:10px 4px;border-radius:99px;font-weight:800;font-size:.9rem;white-space:nowrap}
+.tabs button.on{background:linear-gradient(180deg,#6d9cf4,var(--blue));color:#fff}
+.tabs em{font-style:normal;font-size:.75rem;background:var(--sun);color:var(--ink);border-radius:99px;padding:0 6px;margin-left:3px}
+@media(max-width:420px){.tabs button{font-size:.8rem}}
+.opt.sel{border-color:var(--blue);background:var(--sky);box-shadow:0 0 0 3px rgba(76,127,224,.25)}.opt.sel b{background:var(--blue);color:#fff}
+#confirm{width:100%;margin-bottom:14px}
+@media(max-width:420px){.row.between>.btn{padding:10px 13px;font-size:.92rem}}
 [hidden]{display:none!important}
 .avimg{border-radius:50%;object-fit:cover;display:block}
 .lbl{display:block;font-weight:800;font-size:.88rem;margin:12px 0 5px;color:var(--soft)}
@@ -106,6 +118,60 @@ summary{cursor:pointer;font-weight:700}
 .adm .inp{flex:1;min-width:180px;width:auto}
 @media(max-width:520px){header p{display:none}#acct span{display:none}#acct{padding:5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+button,summary,label{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+.tabs i{font-style:normal;margin-right:5px}
+.actions{display:flex;gap:10px;position:sticky;bottom:0;z-index:5;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(248,251,255,0),rgba(248,251,255,.96) 24%)}
+.actions .btn{min-height:48px;min-width:58px}
+.actions #confirm{flex:1;margin:0;width:auto;white-space:nowrap}
+.actions.done #next{flex:1}
+.fb{scroll-margin-bottom:90px}
+@media(hover:none){.tile:hover{transform:none}.avb:hover{transform:none}
+  .opt:not(:disabled):hover{transform:none;border-color:var(--line);background:#fff}.opt.sel:not(:disabled):hover{border-color:var(--blue);background:var(--sky)}}
+@media(max-width:600px){
+  .wrap{padding:calc(12px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(92px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+  header{gap:8px;margin-bottom:12px}
+  header svg{width:42px;height:42px}
+  header h1{font-size:clamp(1.02rem,5.2vw,1.35rem);white-space:nowrap}
+  header p{display:none}
+  .card{padding:16px 14px;border-radius:22px}
+  .grid{grid-template-columns:1fr;gap:10px}
+  .grid .tile{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:12px 16px}
+  .tile .ico{grid-row:1/3}
+  .tile h3{font-size:1.12rem}
+  .q{font-size:1.08rem}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;border-radius:22px 22px 0 0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(248,251,255,.98)}
+  .tabs button{display:flex;flex-direction:column;align-items:center;position:relative;font-size:.76rem;line-height:1.3;padding:6px 2px;border-radius:16px}
+  .tabs i{font-size:1.3rem;margin:0}
+  .tabs em{position:absolute;top:2px;left:calc(50% + 8px)}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .chip{flex:none;white-space:nowrap}
+  .card>.row>.btn{flex:1 1 100%}
+  form.card>.row>.btn{flex:1 1 40%}
+  .map{justify-content:center}.map button{width:40px;height:40px}
+}
+.keys{display:none}
+.qz-side .center{margin-top:8px}
+@media(hover:hover) and (min-width:700px){.keys{display:block;margin:6px 0 10px}}
+@media(min-width:1000px){
+  .wrap{max-width:1060px}
+  .tabs{max-width:540px;margin:0 auto 16px}
+  #app[data-view=home] .grid{grid-template-columns:repeat(5,1fr)}
+  #app[data-view=home] .tile{text-align:center;padding:26px 14px}
+  #app[data-view=home] .tile .ico{font-size:2.6rem}
+  #app[data-view=set],#app[data-view=auth],#app[data-view=profile],#app[data-view=result],#app[data-view=wrong]{max-width:720px;margin:0 auto}
+  .qz{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
+  .qz-side{position:sticky;top:14px;border-left:2px dashed var(--line);padding-left:20px}
+  .qz-side details{border:0;padding-top:0}
+  .qz-side .map{max-height:46vh;overflow-y:auto;padding:4px}
+  .lb{display:grid;grid-template-columns:minmax(380px,5fr) 7fr}
+  .lb-head{display:flex;flex-direction:column;justify-content:center;padding-bottom:18px}
+  .pod{width:112px}.podium{gap:10px}
+}
+@media(min-width:1000px) and (max-height:800px){
+  .wrap{padding-top:12px}header{margin-bottom:10px}header svg{width:46px;height:46px}
+  .opt{padding:10px 14px;margin-bottom:8px}
+}
 </style>
 </head>
 <body>
@@ -115,6 +181,7 @@ summary{cursor:pointer;font-weight:700}
 <div><h1>Đêm Sao Ôn Quản Trị</h1><p>5 bộ đề · 500 câu · hiểu bản chất để nhớ lâu</p></div>
 <button id="acct" hidden></button>
 </header>
+<nav id="tabs" class="tabs" aria-label="Mục chính" hidden><button data-tab="home"><i>📚</i>Bộ đề</button><button data-tab="wrong"><i>🩹</i>Câu hay sai<em hidden></em></button><button data-tab="rank"><i>🏆</i>Xếp hạng</button></nav>
 <main id="app"></main>
 </div>
 <script src="config.js"></script>
@@ -307,18 +374,22 @@ const ids=s=>DATA[s-1].map(q=>s+'-'+q.n);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const wrongIds=s=>Object.keys(st.wrong).filter(id=>Q(id)&&(!s||id.startsWith(s+'-'))).sort((a,b)=>st.wrong[b].c-st.wrong[a].c);
 let view='home';
-function show(html,v){view=v;app.innerHTML=html;scrollTo(0,0)}
+function show(html,v){view=v;app.dataset.view=v;app.innerHTML=html;tabs(v);scrollTo(0,0)}
+function tabs(v){
+  const nav=document.getElementById('tabs'),cur={home:'home',set:'home',wrong:'wrong',rank:'rank',profile:'',result:''}[v];
+  nav.hidden=!sess||cur===undefined;if(nav.hidden)return;
+  nav.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===cur);b.setAttribute('aria-current',b.dataset.tab===cur)});
+  const w=wrongIds().length,em=nav.querySelector('em');em.hidden=!w;em.textContent=w;
+}
 function on(sel,fn){app.querySelectorAll(sel).forEach(el=>el.onclick=()=>fn(el))}
 
 function home(){
   if(!sess)return authPage();
-  const w=wrongIds().length,r=st.run;
+  const r=st.run;
   show(`${r?`<div class="card row between"><div><h3>📌 Đang làm dở: ${esc(r.title)}</h3><p class="muted">Đã trả lời ${r.pick.filter(x=>x!==null).length}/${r.ids.length} câu</p></div><button class="btn main" id="resume">Làm tiếp →</button></div>`:''}
-  <div class="grid">${DATA.map((d,i)=>`<button class="card tile" data-set="${i+1}"><div class="ico">${['🌙','⭐','🌌','🌠','💫'][i]}</div><h3>Bộ đề ${i+1}</h3><p class="muted">${d.length} câu${st.best[i+1]!=null?` · cao nhất ${st.best[i+1]}/100`:''}</p></button>`).join('')}
-  <button class="card tile" id="rank"><div class="ico">🏆</div><h3>Bảng xếp hạng</h3><p class="muted">Đua học cùng cả lớp</p></button>
-  <button class="card tile" id="wrong"><div class="ico">🩹</div><h3>Câu hay sai</h3><p class="muted">${w?w+' câu đang chờ bạn làm lại':'Chưa có câu nào, giỏi ghê!'}</p></button></div>`,'home');
+  <div class="grid">${DATA.map((d,i)=>`<button class="card tile" data-set="${i+1}"><div class="ico">${['🌙','⭐','🌌','🌠','💫'][i]}</div><h3>Bộ đề ${i+1}</h3><p class="muted">${d.length} câu${st.best[i+1]!=null?` · cao nhất ${st.best[i+1]}/100`:''}</p></button>`).join('')}</div>`,'home');
   on('[data-set]',el=>setMenu(+el.dataset.set));
-  on('#wrong',wrongPage);on('#rank',rankPage);on('#resume',quiz);
+  on('#resume',quiz);
 }
 function setMenu(s){
   const w=wrongIds(s);
@@ -342,29 +413,37 @@ function order(q,mix){
 function start(list,title,mix,full){
   if(!list.length)return;
   list=mix?shuffle(list):list;
-  st.run={title,t0:Date.now(),ids:list,ord:list.map(id=>order(Q(id),mix)),pick:list.map(()=>null),i:0,full:full||0};
+  st.run={title,t0:Date.now(),ids:list,ord:list.map(id=>order(Q(id),mix)),pick:list.map(()=>null),sel:{},i:0,full:full||0};
   save();quiz();
 }
 function quiz(){
   const r=st.run;if(!r)return home();
-  const i=r.i,id=r.ids[i],q=Q(id),o=r.ord[i],p=r.pick[i],done=p!==null,right=p===q.a;
+  const i=r.i,id=r.ids[i],q=Q(id),o=r.ord[i],p=r.pick[i],done=p!==null,right=p===q.a,sel=done?undefined:(r.sel||(r.sel={}))[i];
   const nOk=r.pick.filter((x,k)=>x===Q(r.ids[k]).a).length,nDone=r.pick.filter(x=>x!==null).length;
   const [s,n]=id.split('-');
-  show(`<div class="card">
+  show(`<div class="card qz"><div class="qz-main">
   <div class="row between"><b>${esc(r.title)}</b><span class="muted">✅ ${nOk} &nbsp; ❌ ${nDone-nOk}</span></div>
   <div class="bar"><i style="width:${nDone/r.ids.length*100}%"></i></div>
   <p class="muted">Câu ${i+1}/${r.ids.length} · (bộ ${s}, câu ${n})</p>
   <p class="q">${esc(q.q)}</p>
-  ${o.map((k,j)=>`<button class="opt ${done&&k===q.a?'ok':done&&k===p?'no':''}" data-k="${k}" ${done?'disabled':''}><b>${L[j]}</b><span>${esc(q.o[k])}</span></button>`).join('')}
+  ${o.map((k,j)=>`<button class="opt ${done&&k===q.a?'ok':done&&k===p?'no':k===sel?'sel':''}" data-k="${k}" aria-pressed="${k===sel||k===p}" ${done?'disabled':''}><b>${L[j]}</b><span>${esc(q.o[k])}</span></button>`).join('')}
   ${done?`<div class="fb ${right?'ok':'no'}" role="status"><h3>${right?'🌟 Đúng rồi, giỏi quá!':'🌧️ Chưa đúng nè'}</h3>
    <p><b>Đáp án đúng: ${L[o.indexOf(q.a)]}. ${esc(q.o[q.a])}</b></p>
    <div class="why">💡 ${esc(q.e)}</div>${q.w?`<div class="warn">⚠️ ${esc(q.w)}</div>`:''}</div>`:''}
-  <div class="row between"><button class="btn" id="prev" ${i?'':'disabled'}>← Trước</button>
-  <button class="btn" id="end">🏁 Kết thúc</button>
-  <button class="btn main" id="next">${i===r.ids.length-1?'Xem kết quả':'Tiếp →'}</button></div>
-  <details id="mapbox"><summary>Bảng số câu</summary><div class="map">${r.ids.map((x,k)=>`<button data-go="${k}" class="${r.pick[k]===null?'':r.pick[k]===Q(x).a?'ok':'no'} ${k===i?'cur':''}">${k+1}</button>`).join('')}</div></details>
-  </div>`,'quiz');
-  on('.opt',el=>answer(+el.dataset.k));
+  <div class="actions ${done?'done':''}"><button class="btn" id="prev" aria-label="Câu trước" ${i?'':'disabled'}>←</button>
+  ${done?'':`<button class="btn main" id="confirm" ${sel===undefined?'disabled':''}>✔️ Xác nhận</button>`}
+  <button class="btn ${done?'main':''}" id="next" aria-label="${i===r.ids.length-1?'Xem kết quả':'Câu tiếp'}">${i===r.ids.length-1?(done?'Xem kết quả':'Kết quả'):(done?'Câu tiếp →':'→')}</button></div>
+  </div><aside class="qz-side">
+  <details id="mapbox" ${matchMedia('(min-width:1000px)').matches?'open':''}><summary>Bảng số câu</summary><div class="map">${r.ids.map((x,k)=>`<button data-go="${k}" class="${r.pick[k]===null?'':r.pick[k]===Q(x).a?'ok':'no'} ${k===i?'cur':''}">${k+1}</button>`).join('')}</div></details>
+  <p class="keys muted">⌨️ Phím 1–4 để chọn · Enter để xác nhận · ← → chuyển câu</p>
+  <div class="center"><button class="btn" id="end">🏁 Kết thúc bài</button></div>
+  </aside></div>`,'quiz');
+  on('.opt',el=>{
+    r.sel[i]=+el.dataset.k;
+    app.querySelectorAll('.opt').forEach(b=>{b.classList.toggle('sel',b===el);b.setAttribute('aria-pressed',b===el)});
+    app.querySelector('#confirm').disabled=false;
+  });
+  on('#confirm',()=>answer(r.sel[i]));
   on('#prev',()=>go(i-1));
   on('#next',()=>i===r.ids.length-1?result():go(i+1));
   on('#end',result);
@@ -372,7 +451,7 @@ function quiz(){
 }
 function go(i){st.run.i=i;save();quiz()}
 function answer(k){
-  const r=st.run,i=r.i;if(r.pick[i]!==null)return;
+  const r=st.run,i=r.i;if(k===undefined||r.pick[i]!==null)return;
   r.pick[i]=k;const id=r.ids[i],w=st.wrong[id];
   record(id,k===Q(id).a);
   if(k!==Q(id).a)st.wrong[id]={c:(w?w.c:0)+1,r:0};
@@ -406,12 +485,10 @@ function wrongPage(){
   show(`<div class="card"><h2>🩹 Câu hay sai (${w.length})</h2>
   <p class="muted">Câu làm sai sẽ tự vào đây. Trả lời đúng 2 lần liên tiếp thì câu đó được ra khỏi danh sách.</p>
   ${w.length?`<div class="row" style="margin:12px 0"><button class="btn main" id="all">Làm lại tất cả</button><button class="btn sun" id="top">20 câu sai nhiều nhất</button><button class="btn" id="clear">🗑️ Xóa danh sách</button></div>
-  ${w.map(id=>review(id,`<span class="pill">sai ${st.wrong[id].c} lần</span>`)).join('')}`:'<p class="center" style="margin-top:14px;font-size:2rem">🎉</p><p class="center">Chưa có câu nào sai hết.</p>'}</div>
-  <button class="btn" id="back">← Trang chủ</button>`,'wrong');
+  ${w.map(id=>review(id,`<span class="pill">sai ${st.wrong[id].c} lần</span>`)).join('')}`:'<p class="center" style="margin-top:14px;font-size:2rem">🎉</p><p class="center">Chưa có câu nào sai hết.</p>'}</div>`,'wrong');
   on('#all',()=>start(wrongIds(),'Câu hay sai',true));
   on('#top',()=>start(wrongIds().slice(0,20),'20 câu sai nhiều nhất',true));
   on('#clear',el=>{if(el.dataset.sure){st.wrong={};save();wrongPage()}else{el.dataset.sure=1;el.textContent='Bấm lần nữa để xóa thiệt'}});
-  on('#back',home);
 }
 /* ---------- tài khoản, hồ sơ, bảng xếp hạng ---------- */
 const API=String(window.QTH_API||'').trim();
@@ -663,7 +740,7 @@ function paintRank(){
   <div class="lb-body">${boardErr?`<p class="bad">${boardErr}</p>`:''}<p class="muted">${B.d}${me>=0?` Bạn đang hạng <b>${me+1}/${list.length}</b>.`:''}</p>
   <ol class="rk">${list.map((r,i)=>{const u=info(r.id);return `<li class="${r.id===sess.id?'me':''}"><span class="rkn m${i+1}">${i+1}</span><span class="rkav">${avHTML(r.av,r.ph,40)}</span><div class="rkm"><b>${esc(r.nm)}</b><small>${esc(r.cl||'')} · ${esc(r.kh||'')}</small><div class="bar"><i style="width:${Math.min(100,100*B.v(r)/max)}%"></i></div>${u?`<small>${esc(u.email)}${u.fl.fast?` · ⚠️ nộp quá nhanh ×${u.fl.fast|0}`:''}</small> <button class="link" data-ban="${esc(r.id)}">Xóa tài khoản</button>`:''}</div><span class="rkv">${esc(B.f(r))}</span></li>`}).join('')||'<li>Chưa có ai ở bảng này. Làm người đầu tiên đi nào!</li>'}</ol>
   ${banned.length?`<details><summary>Tài khoản đã xóa (${banned.length})</summary>${banned.map(u=>`<p>${esc(u.nm||u.email)} <button class="link" data-res="${esc(u.id)}">Khôi phục</button></p>`).join('')}</details>`:''}</div></div>
-  <div class="row between" style="margin-top:14px"><button class="btn" id="back">← Trang chủ</button><button class="btn" id="reload">↻ Tải lại</button></div>
+  <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" id="reload">↻ Tải lại</button></div>
   ${API&&!admin?'<details class="adm"><summary>Quản trị viên</summary><div class="row"><input id="adkey" class="inp" type="password" placeholder="Mã quản trị" autocomplete="off"><button class="btn" id="adgo">Vào</button></div><div class="bad" id="err" hidden></div></details>':''}`,'rank');
   on('[data-b]',b=>{tab=b.dataset.b;const y=scrollY;paintRank();scrollTo(0,y)});
   on('#back',home);on('#reload',rankPage);
@@ -679,10 +756,13 @@ addEventListener('keydown',e=>{
   if(view!=='quiz'||e.ctrlKey||e.metaKey||e.altKey)return;
   const k=e.key.toLowerCase(),j='1234'.indexOf(k)>=0?'1234'.indexOf(k):'abcd'.indexOf(k);
   const b=app.querySelectorAll('.opt')[j];
-  if(k.length===1&&j>=0&&b)b.click();
+  const c=app.querySelector('#confirm');
+  if(k==='enter'&&c&&!c.disabled&&(e.target.tagName!=='BUTTON'||e.target.classList.contains('sel'))){e.preventDefault();c.click()}
+  else if(k.length===1&&j>=0&&b)b.click();
   else if(k==='arrowright'||(k==='enter'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='SUMMARY'))app.querySelector('#next').click();
   else if(k==='arrowleft')app.querySelector('#prev').click();
 });
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>({home,wrong:wrongPage,rank:rankPage})[b.dataset.tab]());
 if(sess)loadState();
 acct();home();pullOnStart();
 </script>
